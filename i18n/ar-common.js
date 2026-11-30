@@ -22,5 +22,6 @@ window.tharaArabic = Object.assign(window.tharaArabic || {}, {
  "Changes": "التغييرات",
  "Contact": "التواصل",
  "Your Thara account": "حسابك على ثراء",
- "© 2026 Thara · <span lang=\"ar\">ثراء</span> means wealth.": "© 2026 ثراء · وكلمة «ثراء» تعني الغنى."
+ "© 2026 Thara. The name is Arabic for wealth.": "© 2026 ثراء. وكلمة «ثراء» تعني الغنى.",
+ "Thara.": "ثراء"
 });

@@ -121,11 +121,11 @@
   }
   onLang(function () {
     var ar = lang() === 'ar';
+    // Labelled in the page's own language, like everything else on it.
     $$('[data-lang-toggle]').forEach(function (b) {
-      b.textContent = ar ? 'En' : 'ع';
-      b.setAttribute('lang', ar ? 'en' : 'ar');
-      b.setAttribute('aria-label', ar ? 'English' : 'العربية');
-      b.setAttribute('title', ar ? 'Read this page in English' : 'اقرأ الصفحة بالعربية');
+      b.textContent = ar ? 'الإنجليزية' : 'Arabic';
+      b.setAttribute('aria-label', ar ? 'اقرأ الصفحة بالإنجليزية' : 'Read this page in Arabic');
+      b.setAttribute('title', ar ? 'اقرأ الصفحة بالإنجليزية' : 'Read this page in Arabic');
     });
   });
 
@@ -194,7 +194,7 @@
   function fmt(n, sign) {
     var s = Math.round(Math.abs(n)).toLocaleString('en-US');
     var pre = sign === '+' ? '+' : sign === '-' ? '−' : '';
-    return pre + 'E£' + s;
+    return lang() === 'ar' ? pre + s + ' ج.م' : pre + 'E£' + s;
   }
   function hidden() { return root.getAttribute('data-hide') === '1'; }
   function paintMoney(el, value) {
@@ -528,8 +528,8 @@
       .replace(/ة/g, 'ه')
       .replace(/ى/g, 'ي');
   }
-  // Made at each search, in the page's language: the title in it, the
-  // other language's beside it, and either may be searched.
+  // Made at each search, in the page's language: the title in it, though
+  // a word in either language finds it.
   function buildIndex() {
     var ar = lang() === 'ar';
     return $$('[data-find]').map(function (el) {
@@ -544,8 +544,6 @@
       return {
         el: el,
         title: (ar && arTitle ? arTitle : en).trim(),
-        other: (ar ? (arTitle ? en : '') : arTitle).trim(),
-        otherLang: ar ? 'en' : 'ar',
         line: line.trim(),
         icon: icon ? icon.innerHTML : '',
         hay: norm(en + ' ' + arTitle + ' ' + line + ' ' + lineEn),
@@ -578,7 +576,7 @@
       var line = h.line.length > 110 ? h.line.slice(0, 108).replace(/\s+\S*$/, '') + '…' : h.line;
       return '<button class="row" type="button" data-hit="' + i + '">' +
         '<span class="tile">' + (h.icon || '<svg class="i"><use href="#i-dot"/></svg>') + '</span>' +
-        '<span class="t"><b>' + hilite(h.title, q) + (h.other ? ' <span class="ar" lang="' + h.otherLang + '">' + hilite(h.other, q) + '</span>' : '') + '</b>' +
+        '<span class="t"><b>' + hilite(h.title, q) + '</b>' +
         (line ? '<span>' + esc(line) + '</span>' : '') + '</span>' +
         '<svg class="i chev flip" aria-hidden="true"><use href="#i-next"/></svg></button>';
     }).join('') + '</div>';

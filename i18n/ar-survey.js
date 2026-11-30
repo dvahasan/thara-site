@@ -2,7 +2,7 @@
    (whitespace folded); see "Arabic and English" in site.js. Most answers
    carry their Arabic beside them in the page and need nothing here. */
 window.tharaArabic = Object.assign(window.tharaArabic || {}, {
- "Thara survey · استبيان ثراء": "استبيان ثراء",
+ "Thara survey": "استبيان ثراء",
  "What do you think of Thara?": "ما رأيك في ثراء؟",
  "Ten quick questions, about two minutes. No name and no sign-in. One answer per browser: answering again replaces your earlier answer.": "عشرة أسئلة سريعة، في دقيقتين تقريبًا. بلا اسم ولا تسجيل دخول. إجابة واحدة لكل متصفح: إن أجبت مرة أخرى حلّت إجابتك الجديدة محل السابقة.",
  "1. Have you used Thara?": "1. هل استخدمت ثراء؟",

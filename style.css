@@ -226,13 +226,12 @@ h3 { margin: 0; font-size: 1.12rem; font-weight: 800; line-height: 1.25; letter-
 .nav a:hover, .nav button:hover { background: rgba(228, 218, 238, .1); }
 .nav a[aria-current="true"] { background: var(--nav-selected); color: var(--on-ink); }
 .nav-btn { display: none; }
-/* On a narrow phone the bar has room for four round buttons: the search
-   moves into the menu. */
-.nav .nav-find { display: none; }
-.nav-find .i { width: 20px; height: 20px; }
+/* On a narrow phone the home page's language switch moves into the menu, so the bar
+   keeps to four round buttons. */
+.nav .nav-lang { display: none; }
 @media (max-width: 480px) {
-  .bar .bar-find { display: none; }
-  .nav .nav-find { display: inline-flex; }
+  .bar .lang-btn.folds { display: none; }
+  .nav .nav-lang:not([hidden]) { display: inline-flex; }
 }
 @media (min-width: 960px) {
   .nav { margin-inline-end: auto; margin-inline-start: 1rem; }
@@ -780,9 +779,14 @@ html.i18n-wait body { visibility: hidden; }
 /* Arabic letters join: no tracking, and room for their height. */
 html[lang="ar"] *:not(.wordmark):not([lang="en"]) { letter-spacing: 0 !important; }
 html[lang="ar"] h1, html[lang="ar"] h2 { line-height: 1.3; }
-.lang-btn { font-weight: 800; font-size: 14px; letter-spacing: 0; }
-.lang-btn[lang="ar"] { font-size: 19px; line-height: 1; padding-bottom: 4px; }
-.lang-btn[hidden] { display: none; }
+/* Each page speaks one language: the Arabic written beside the English
+   (a feature's Arabic name, a choice's) shows only in Arabic, where it is
+   the text itself. The switch is labelled in the page's own language. */
+html:not([lang="ar"]) [lang="ar"] { display: none !important; }
+.lang-btn { width: auto; padding: 0 14px; border-radius: 999px; font-weight: 800; font-size: 14px; letter-spacing: 0; }
+.lang-btn[hidden], .nav-lang[hidden] { display: none; }
+/* In Arabic the wordmark is the Arabic name: no tight tracking, its own direction. */
+html[lang="ar"] .wordmark { direction: rtl; letter-spacing: 0; }
 /* Five things in the bar: on a narrow phone the buttons give a little room. */
 @media (max-width: 400px) { .bar-acts { gap: 6px; } .bar .circle { width: 40px; height: 40px; } }
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Thara survey · استبيان ثراء</title>
+<title>Thara survey</title>
 <meta name="description" content="Ten quick questions about Thara, in English and Arabic: is it useful, what you would do if it asked to be paid, and your ideas. No name, no sign-in.">
 <meta name="theme-color" content="#242037">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -50,11 +50,10 @@
     <a class="brand" href="./" aria-label="Thara, home">
       <svg class="glyph" aria-hidden="true"><use href="#i-brand"/></svg>
       <span class="wordmark">Thara.</span>
-      <span class="wordmark-ar" lang="ar">ثراء</span>
     </a>
     <div class="bar-acts">
       <a class="bar-link" href="./#get"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Get Thara</a>
-      <button class="circle lang-btn" type="button" data-lang-toggle lang="ar" aria-label="العربية" hidden>ع</button>
+      <button class="circle lang-btn" type="button" data-lang-toggle aria-label="Read this page in Arabic" hidden>Arabic</button>
       <button class="circle lime" type="button" data-pop="appearance" aria-expanded="false" aria-controls="appearance" aria-label="Appearance"><svg class="i" aria-hidden="true"><use href="#i-sliders"/></svg></button>
     </div>
   </div>
@@ -76,16 +75,16 @@
 <main class="survey" id="main">
   <div class="wrap">
     <a class="back" href="./"><svg class="i flip" aria-hidden="true"><use href="#i-back"/></svg>Thara</a>
-    <span class="kicker">Survey · <span lang="ar">استبيان</span></span>
+    <span class="kicker">Survey</span>
     <h1>What do you think of Thara?</h1>
-    <p class="title-ar" lang="ar" dir="rtl" data-l="en">ما رأيك في ثراء؟</p>
+    
     <p class="lead">Ten quick questions, about two minutes. No name and no sign-in. One answer per browser: answering again replaces your earlier answer.</p>
-    <p class="lead" lang="ar" dir="rtl" data-l="en">عشرة أسئلة سريعة، حوالي دقيقتين. بلا اسم ولا تسجيل دخول. إجابة واحدة لكل متصفح: إن أجبت مرة أخرى حلّت إجابتك الجديدة محل السابقة.</p>
+    
     <p class="sv-before" id="sv-before" hidden>You answered before from this browser. Sending again replaces that answer. <span lang="ar">أجبت من قبل من هذا المتصفح، والإرسال مرة أخرى يستبدل إجابتك.</span></p>
 
     <form class="sv" id="sv-form" novalidate>
       <fieldset class="sv-q" data-q="used" data-required>
-        <legend><b>1. Have you used Thara?</b><span lang="ar" data-l="en">هل استخدمت ثراء؟</span></legend>
+        <legend><b>1. Have you used Thara?</b></legend>
         <div class="sv-opts">
           <label><input type="radio" name="used" value="app"><span>The Android app <i lang="ar">تطبيق أندرويد</i></span></label>
           <label><input type="radio" name="used" value="web"><span>The web demo on this site <i lang="ar">النسخة التجريبية على الموقع</i></span></label>
@@ -95,7 +94,7 @@
       </fieldset>
 
       <fieldset class="sv-q" data-q="freq" data-if-used>
-        <legend><b>2. How often do you use it?</b><span lang="ar" data-l="en">كم مرة تستخدمه؟</span></legend>
+        <legend><b>2. How often do you use it?</b></legend>
         <div class="sv-opts">
           <label><input type="radio" name="freq" value="daily"><span>Every day <i lang="ar">كل يوم</i></span></label>
           <label><input type="radio" name="freq" value="weekly"><span>A few times a week <i lang="ar">بضع مرات في الأسبوع</i></span></label>
@@ -105,7 +104,7 @@
       </fieldset>
 
       <fieldset class="sv-q" data-q="features" data-if-used>
-        <legend><b>3. What do you use most?</b><span lang="ar" data-l="en">ما الذي تستخدمه أكثر؟</span><small>Choose any <span lang="ar">اختر ما شئت</span></small></legend>
+        <legend><b>3. What do you use most?</b><small>Choose any <span lang="ar">اختر ما شئت</span></small></legend>
         <div class="sv-opts">
           <label><input type="checkbox" name="features" value="records"><span>Recording spending and income <i lang="ar">تسجيل المصروف والدخل</i></span></label>
           <label><input type="checkbox" name="features" value="bank_messages"><span>Bank messages <i lang="ar">رسائل البنك</i></span></label>
@@ -120,7 +119,7 @@
       </fieldset>
 
       <fieldset class="sv-q" data-q="add" data-if-used>
-        <legend><b>4. How do you usually add a record?</b><span lang="ar" data-l="en">كيف تضيف سجلًا عادةً؟</span></legend>
+        <legend><b>4. How do you usually add a record?</b></legend>
         <div class="sv-opts">
           <label><input type="radio" name="add" value="typing"><span>Typing <i lang="ar">بالكتابة</i></span></label>
           <label><input type="radio" name="add" value="speaking"><span>Speaking <i lang="ar">بالصوت</i></span></label>
@@ -131,7 +130,7 @@
       </fieldset>
 
       <fieldset class="sv-q" data-q="useful" data-required>
-        <legend><b>5. Is Thara useful to you?</b><span lang="ar" data-l="en">هل ثراء مفيد لك؟</span></legend>
+        <legend><b>5. Is Thara useful to you?</b></legend>
         <div class="sv-opts">
           <label><input type="radio" name="useful" value="very"><span>Very useful <i lang="ar">مفيد جدًا</i></span></label>
           <label><input type="radio" name="useful" value="somewhat"><span>Somewhat <i lang="ar">إلى حد ما</i></span></label>
@@ -141,7 +140,7 @@
       </fieldset>
 
       <fieldset class="sv-q" data-q="pay" data-required>
-        <legend><b>6. If Thara asked you to pay for using it, what would you do?</b><span lang="ar" data-l="en">إذا طلب منك ثراء أن تدفع مقابل استخدامه، ماذا ستفعل؟</span></legend>
+        <legend><b>6. If Thara asked you to pay for using it, what would you do?</b></legend>
         <div class="sv-opts">
           <label><input type="radio" name="pay" value="monthly"><span>Pay a small amount each month <i lang="ar">أدفع مبلغًا صغيرًا كل شهر</i></span></label>
           <label><input type="radio" name="pay" value="once"><span>Pay once for the whole app <i lang="ar">أدفع مرة واحدة للتطبيق كله</i></span></label>
@@ -155,7 +154,7 @@
       </fieldset>
 
       <fieldset class="sv-q" data-q="recommend">
-        <legend><b>7. Would you recommend Thara to a friend?</b><span lang="ar" data-l="en">هل تنصح صديقًا بثراء؟</span></legend>
+        <legend><b>7. Would you recommend Thara to a friend?</b></legend>
         <div class="sv-opts">
           <label><input type="radio" name="recommend" value="yes"><span>Yes <i lang="ar">نعم</i></span></label>
           <label><input type="radio" name="recommend" value="maybe"><span>Maybe <i lang="ar">ربما</i></span></label>
@@ -164,7 +163,7 @@
       </fieldset>
 
       <fieldset class="sv-q" data-q="lang">
-        <legend><b>8. Which language do you use Thara in?</b><span lang="ar" data-l="en">بأي لغة تستخدم ثراء؟</span></legend>
+        <legend><b>8. Which language do you use Thara in?</b></legend>
         <div class="sv-opts">
           <label><input type="radio" name="lang" value="ar"><span>Arabic <i lang="ar">العربية</i></span></label>
           <label><input type="radio" name="lang" value="en"><span>English <i lang="ar">الإنجليزية</i></span></label>
@@ -173,17 +172,17 @@
       </fieldset>
 
       <fieldset class="sv-q">
-        <legend><b>9. What do you think of Thara? What stands out, good or bad?</b><span lang="ar" data-l="en">ما رأيك في ثراء؟ ما الذي يلفت نظرك، جيدًا كان أو سيئًا؟</span><small>Optional <span lang="ar">اختياري</span></small></legend>
+        <legend><b>9. What do you think of Thara? What stands out, good or bad?</b><small>Optional <span lang="ar">اختياري</span></small></legend>
         <textarea name="see" rows="4" maxlength="1000" dir="auto"></textarea>
       </fieldset>
 
       <fieldset class="sv-q">
-        <legend><b>10. Any new ideas, or things you noticed?</b><span lang="ar" data-l="en">هل لديك أفكار جديدة أو ملاحظات؟</span><small>Optional <span lang="ar">اختياري</span></small></legend>
+        <legend><b>10. Any new ideas, or things you noticed?</b><small>Optional <span lang="ar">اختياري</span></small></legend>
         <textarea name="ideas" rows="4" maxlength="1000" dir="auto"></textarea>
       </fieldset>
 
       <div class="sv-send">
-        <button class="btn ink" type="submit"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Send answers<span lang="ar" data-l="en"> · أرسل الإجابات</span></button>
+        <button class="btn ink" type="submit"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Send answers</button>
         <p class="sv-status" id="sv-status" role="status" aria-live="polite"></p>
       </div>
       <p class="sv-small">Your answers go to Thara's own database for the developer to read, with nothing about you but a random number this browser made for the site, kept as a scrambled code. Please leave real amounts and account numbers out. <a href="privacy.html#survey">How it is kept</a></p>
@@ -192,7 +191,7 @@
     <div class="sv-done" id="sv-done" hidden>
       <h2>Thank you <span lang="ar">شكرًا لك</span></h2>
       <p id="sv-done-text" data-keep>Your answers are with the developer now.</p>
-      <p lang="ar" dir="rtl" data-l="en">وصلت إجاباتك إلى المطوّر.</p>
+      
       <a class="btn ghost" href="./"><svg class="i flip" aria-hidden="true"><use href="#i-back"/></svg>Back to Thara</a>
     </div>
   </div>
@@ -202,7 +201,7 @@
   <div class="wrap">
     <div>
       <a class="brand" href="./" aria-label="Thara, home"><svg class="glyph" aria-hidden="true"><use href="#i-brand"/></svg><span class="wordmark">Thara.</span></a>
-      <p style="margin:.5rem 0 0">© 2026 Thara · <span lang="ar">ثراء</span> means wealth.</p>
+      <p style="margin:.5rem 0 0">© 2026 Thara. The name is Arabic for wealth.</p>
     </div>
     <nav aria-label="Pages">
       <a href="./">Home</a>
