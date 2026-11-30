@@ -365,9 +365,9 @@
     pop.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePop(true); });
   }
 
-  /* ---------- the bottom bar follows the page ---------- */
+  /* ---------- the sections in the bar follow the page ---------- */
 
-  var slots = $$('.dock a[data-spy]');
+  var slots = $$('.bar a[data-spy]');
   if (slots.length && 'IntersectionObserver' in window) {
     var mark = function (id) {
       slots.forEach(function (a) { a.setAttribute('aria-current', String(a.getAttribute('data-spy') === id)); });
@@ -423,83 +423,29 @@
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   }
 
-  /* ---------- the + : a dome grows and the places fan out ---------- */
+  /* ---------- the menu button: the sections, on a narrow screen ---------- */
 
-  var plus = $('#plus');
-  var arc = $('#arc');
-
-  function place() {
-    var r = plus.getBoundingClientRect();
-    var cx = r.left + r.width / 2;
-    var cy = r.top + r.height / 2;
-    var k = Math.max(.66, Math.min(1, (Math.min(innerWidth, 560) / 2 - 44) / 156));
-    var rtl = root.dir === 'rtl' ? -1 : 1;
-    arc.style.setProperty('--cx', cx + 'px');
-    arc.style.setProperty('--cy', cy + 'px');
-    arc.style.setProperty('--R', Math.round(274 * k) + 'px');
-    arc.style.setProperty('--drop', Math.round(41 * k) + 'px');
-    $$('.arc-item', arc).forEach(function (it, i) {
-      var a = +it.getAttribute('data-a') * Math.PI / 180;
-      var d = (it.getAttribute('data-ring') === 'in' ? 108 : 216) * k;
-      var px = cx + Math.cos(a) * d * rtl;
-      var py = cy - Math.sin(a) * d;
-      it.style.setProperty('--px', px + 'px');
-      it.style.setProperty('--py', py + 'px');
-      it.style.setProperty('--fx', (cx - px) + 'px');
-      it.style.setProperty('--fy', (cy - py) + 'px');
-      it.style.setProperty('--k', String(i));
-    });
+  var navBtn = $('.nav-btn');
+  var nav = $('#site-nav');
+  function closeNav(back) {
+    if (!nav || !nav.classList.contains('open')) return;
+    nav.classList.remove('open');
+    navBtn.setAttribute('aria-expanded', 'false');
+    if (back) navBtn.focus({ preventScroll: true });
   }
-  function openArc() {
-    closePop(false);
-    place();
-    arc.hidden = false;
-    reflow(arc);
-    arc.classList.add('open');
-    plus.setAttribute('aria-expanded', 'true');
-    document.body.style.overflow = 'hidden';
-    var first = $('.arc-item', arc);
-    if (first) first.focus({ preventScroll: true });
-  }
-  function closeArc(back) {
-    if (!arc || arc.hidden) return;
-    arc.classList.remove('open');
-    plus.setAttribute('aria-expanded', 'false');
-    document.body.style.overflow = '';
-    later(function () { if (!arc.classList.contains('open')) arc.hidden = true; });
-    if (back) plus.focus({ preventScroll: true });
-  }
-  if (plus && arc) {
-    plus.addEventListener('click', function () { if (arc.hidden) openArc(); else closeArc(true); });
-    $('.arc-scrim', arc).addEventListener('click', function () { closeArc(true); });
-    $('.arc-close', arc).addEventListener('click', function () { closeArc(true); });
-    arc.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') { closeArc(true); return; }
-      var items = $$('.arc-item', arc);
-      var i = items.indexOf(document.activeElement);
-      if (i >= 0 && /^Arrow/.test(e.key)) {
-        e.preventDefault();
-        var step = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1;
-        if (root.dir === 'rtl' && /Left|Right/.test(e.key)) step = -step;
-        items[(i + step + items.length) % items.length].focus();
-      }
-      trap(arc, e);
+  if (navBtn && nav) {
+    navBtn.addEventListener('click', function () {
+      if (nav.classList.contains('open')) { closeNav(false); return; }
+      closePop(false);
+      nav.classList.add('open');
+      navBtn.setAttribute('aria-expanded', 'true');
     });
-    $$('.arc-item', arc).forEach(function (it) {
-      it.addEventListener('click', function (e) {
-        if (it.hasAttribute('data-open')) {
-          e.preventDefault();
-          closeArc(false);
-          openSheet(it.getAttribute('data-open'));
-          return;
-        }
-        closeArc(false);
-        var id = (it.getAttribute('href') || '').replace(/^#/, '');
-        var target = id && document.getElementById(id);
-        if (target && target.tagName === 'DETAILS') target.open = true;
-      });
+    $$('a, button', nav).forEach(function (a) { a.addEventListener('click', function () { closeNav(false); }); });
+    document.addEventListener('click', function (e) {
+      if (!nav.contains(e.target) && !navBtn.contains(e.target)) closeNav(false);
     });
-    window.addEventListener('resize', function () { if (!arc.hidden) place(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeNav(true); });
+    window.addEventListener('resize', function () { if (navBtn.offsetParent === null) closeNav(false); });
   }
 
   /* ---------- sheets: the hub's "find anything" ---------- */
@@ -522,7 +468,7 @@
     document.body.style.overflow = '';
     later(function () { if (!wrap.classList.contains('open')) wrap.hidden = true; });
     if (back !== false) {
-      var to = lastFocus && document.contains(lastFocus) && lastFocus.offsetParent !== null ? lastFocus : plus;
+      var to = lastFocus && document.contains(lastFocus) && lastFocus.offsetParent !== null ? lastFocus : navBtn;
       if (to) to.focus({ preventScroll: true });
     }
   }
