@@ -107,11 +107,11 @@ h1 { font-size: 2.2rem; font-weight: 900; line-height: 1.05; letter-spacing: -0.
       body: 'افتح الدعوة في تطبيق ثراء لتنضم إلى الجمعية أو الحساب المشترك.',
       bad: 'هذا الرابط لا يحمل دعوة صالحة. اطلب من صاحب الدعوة أن يرسلها مرة أخرى.',
       open: 'افتح في ثراء',
-      get: 'ليس عندي ثراء — نزّله',
+      get: 'ليس عندي ثراء بعد',
       copy: 'انسخ رمز الدعوة',
       copied: 'تم النسخ. افتح ثراء ← المزيد ← حسابات العائلة ← انضم بدعوة، والصقه.',
       other: 'على آيفون أو كمبيوتر: انسخ الرمز، ثم افتح ثراء ← المزيد ← حسابات العائلة ← انضم بدعوة، والصقه.',
-      android: 'إن لم يفتح ثراء، اضغط «افتح في ثراء». بعد التنزيل، ارجع إلى هذا الرابط.',
+      android: 'إن لم يفتح ثراء، اضغط «افتح في ثراء». وحين يصبح ثراء على هاتفك، ارجع إلى هذا الرابط.',
       swap: 'الإنجليزية',
       kicker: 'دعوة',
       brand: 'ثراء',
@@ -122,11 +122,11 @@ h1 { font-size: 2.2rem; font-weight: 900; line-height: 1.05; letter-spacing: -0.
       body: 'Open the invite in the Thara app to join the gameya or the shared account.',
       bad: 'This link does not hold a valid invite. Ask the person who sent it to send it again.',
       open: 'Open in Thara',
-      get: 'I don’t have Thara — download it',
+      get: 'I don’t have Thara yet',
       copy: 'Copy the invite code',
       copied: 'Copied. Open Thara → More → Family accounts → Join with an invite, and paste it.',
       other: 'On an iPhone or a computer: copy the code, then open Thara → More → Family accounts → Join with an invite, and paste it.',
-      android: 'If Thara does not open, tap “Open in Thara”. After downloading, come back to this link.',
+      android: 'If Thara does not open, tap “Open in Thara”. Once you have Thara, come back to this link.',
       swap: 'Arabic',
       kicker: 'Invite',
       brand: 'Thara.',
@@ -144,7 +144,7 @@ h1 { font-size: 2.2rem; font-weight: 900; line-height: 1.05; letter-spacing: -0.
   var android = /Android/i.test(navigator.userAgent || '');
   var site = location.href.split('#')[0].replace(/join\.html.*$/, '');
   // Thara catches thara://join/<code>; with no Thara on the phone, Chrome
-  // goes to the download instead.
+  // goes to the site's Get Thara section instead (Google Play, coming soon).
   var intent = 'intent://join/' + raw + '#Intent;scheme=thara;S.browser_fallback_url=' +
     encodeURIComponent(site + '#get') + ';end';
   var $ = function (id) { return document.getElementById(id); };

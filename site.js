@@ -2,7 +2,7 @@
 
    Every effect decorates what is already there, as in the app: links are
    real links, folds are <details>, and with no script the page still reads
-   and every download works. With motion off (the phone's "reduce motion"
+   and every link works. With motion off (the phone's "reduce motion"
    or the Effects switch) everything shows settled at once.
 
    Preferences are the same keys the demo uses, so a choice made on one
@@ -589,69 +589,6 @@
     onLang(function () { if (findInput.value.trim()) search(); });
   }
 
-  /* ---------- build number, date and download sizes ----------
-     version.json is published by the same CI run that produces the
-     downloads, and it is the file the app reads to decide whether an
-     update exists, so the page and the app can never disagree. Purely
-     additive: with no network the static text stays and every link works. */
-
-  function fill(selector, value) { $$(selector).forEach(function (el) { el.textContent = value; }); }
-  function on(date) {
-    return new Date(date).toLocaleDateString(pick('en-GB', 'ar-EG-u-nu-latn'), { day: 'numeric', month: 'short', year: 'numeric' });
-  }
-  var NOTES_AR = {
-    'for almost every phone (64-bit)': 'لمعظم الهواتف (64 بت)',
-    'for older 32-bit phones': 'للهواتف الأقدم (32 بت)',
-    'works on every phone, about twice the size': 'يعمل على كل هاتف، وحجمه نحو الضعف',
-  };
-  // Before version.json answers (or with no network), the page's own text
-  // stays, in Arabic when there is Arabic for it.
-  function size(name, bytes, date) {
-    $$('[data-asset="' + name + '"]').forEach(function (el) {
-      if (el._static == null) el._static = el.textContent;
-      if (!bytes) {
-        el.textContent = lang() === 'ar' && has(AR, squash(el._static)) ? AR[squash(el._static)] : el._static;
-        return;
-      }
-      var note = el.getAttribute('data-note');
-      var said = note ? pick(note, NOTES_AR[note] || note) : pick('built ', 'بُني ') + on(date);
-      el.textContent = (bytes / 1048576).toFixed(0) + pick(' MB · ', ' ميجابايت · ') + said;
-    });
-  }
-  var version = null;
-  function paintVersion() {
-    var v = version || {};
-    if (v.buildNumber) fill('[data-version-build]', v.buildNumber);
-    if (v.publishedAt) fill('[data-version-date]', pick('built ', 'بُني ') + on(v.publishedAt));
-    var apks = v.androidApks || {};
-    size('thara-release-arm64-v8a.apk', apks['arm64-v8a'] && apks['arm64-v8a'].sizeBytes, v.publishedAt);
-    size('thara-release-armeabi-v7a.apk', apks['armeabi-v7a'] && apks['armeabi-v7a'].sizeBytes, v.publishedAt);
-    size('thara-release.apk', v.sizeBytes, v.publishedAt);
-  }
-  paintVersion();
-  onLang(paintVersion);
-  if (window.fetch && location.protocol !== 'file:') {
-    fetch('version.json', { cache: 'no-cache' })
-      .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
-      .then(function (v) {
-        version = v;
-        paintVersion();
-      })
-      .catch(function () { /* Keep the static text. */ });
-
-    // (The feedback form, below, talks to Thara's gateway.)
-    // The GitHub API is asked only for what the manifest does not carry
-    // (the iPhone file, when its card is back). Anonymous calls are rate
-    // limited per IP, so nothing important depends on it.
-    if ($('[data-asset="thara-unsigned.ipa"]')) {
-      fetch('https://api.github.com/repos/dvahasan/thara-site/releases/tags/apk-latest', { headers: { Accept: 'application/vnd.github+json' } })
-        .then(function (r) { return r.ok ? r.json() : Promise.reject(r.status); })
-        .then(function (release) {
-          (release.assets || []).forEach(function (a) { if (a.name === 'thara-unsigned.ipa') size(a.name, a.size, a.updated_at); });
-        })
-        .catch(function () { /* Keep the static text. */ });
-    }
-  }
   /* ---------- Thara's gateway: the feedback form, and the inbox page ---------- */
 
   // The website calls one path of Thara's gateway, /v1/feedback, which
@@ -696,36 +633,6 @@
 
   // For the inbox page (inbox.js), which loads this file first.
   window.tharaGateway = { ask: gatewayAsk, reason: reasonOf, url: GATEWAY };
-
-  // Download presses, counted once per browser: the gateway keeps one
-  // record per browser id, made the first time, and this browser remembers
-  // it was counted so that pressing again sends nothing at all.
-  var APK_FILES = {
-    'thara-release-arm64-v8a.apk': 'arm64',
-    'thara-release-armeabi-v7a.apk': 'armv7',
-    'thara-release.apk': 'universal',
-  };
-  document.addEventListener('click', function (e) {
-    var link = e.target && e.target.closest ? e.target.closest('a[href*="/releases/download/"]') : null;
-    if (!link || !window.fetch || !window.crypto || !crypto.getRandomValues) return;
-    var file = APK_FILES[link.getAttribute('href').split('/').pop()];
-    if (!file || get('thara-download-counted') === '1') return;
-    put('thara-download-counted', '1');
-    try {
-      fetch(GATEWAY + '/v1/feedback', {
-        method: 'POST',
-        keepalive: true,
-        headers: { 'content-type': 'application/json', 'x-thara-install': siteId() },
-        body: JSON.stringify({ op: 'download', file: file }),
-      }).then(function (r) {
-        // Not counted (the gateway was unreachable or busy): tried again on
-        // the next press.
-        if (!r.ok && r.status !== 429) put('thara-download-counted', null);
-      }, function () { put('thara-download-counted', null); });
-    } catch (err) {
-      put('thara-download-counted', null);
-    }
-  });
 
   var form = $('#fb-form');
   if (form && window.fetch && window.crypto && crypto.getRandomValues) {
