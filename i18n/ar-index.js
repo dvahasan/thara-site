@@ -238,7 +238,7 @@ window.tharaArabic = Object.assign(window.tharaArabic || {}, {
  "Already using Thara? Keep it": "تستخدم ثراء بالفعل؟ احتفظ به",
  "<b>Never delete the app</b> before your wallet is in your Thara account: until then, it lives only on that phone, and deleting the app deletes it.": "<b>لا تحذف التطبيق أبدًا</b> قبل أن تصبح محفظتك في حسابك على ثراء: فحتى ذلك الحين لا توجد إلا على ذلك الهاتف، وحذف التطبيق يحذفها.",
  "In a browser <span class=\"tag\">Nothing to install</span>": "في المتصفح <span class=\"tag\">لا شيء لتثبيته</span>",
- "Open <a href=\"https://dvahasan.github.io/thara-web/\" target=\"_blank\" rel=\"noopener\">Thara in your browser</a> and sign in to your Thara account, with your email and password or with Google. <a href=\"#web\">What is different in a browser</a>": "افتح <a href=\"https://dvahasan.github.io/thara-web/\" target=\"_blank\" rel=\"noopener\">ثراء في متصفحك</a> وسجّل الدخول إلى حسابك على ثراء، ببريدك وكلمة المرور أو بحساب جوجل. <a href=\"#web\">ما الذي يختلف في المتصفح</a>",
+ "Open <a href=\"https://thara-app.dev/app/\" target=\"_blank\" rel=\"noopener\">Thara in your browser</a> and sign in to your Thara account, with your email and password or with Google. <a href=\"#web\">What is different in a browser</a>": "افتح <a href=\"https://thara-app.dev/app/\" target=\"_blank\" rel=\"noopener\">ثراء في متصفحك</a> وسجّل الدخول إلى حسابك على ثراء، ببريدك وكلمة المرور أو بحساب جوجل. <a href=\"#web\">ما الذي يختلف في المتصفح</a>",
 
  "Tell me what is wrong": "قل لي ما الخطأ",
  "Tell me what is wrong: one question, no sign-in, under a minute.": "قل لي ما الخطأ: سؤال واحد، بلا تسجيل دخول، في أقل من دقيقة.",
